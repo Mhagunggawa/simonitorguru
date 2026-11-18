@@ -58,6 +58,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('jam-pelajaran', \App\Http\Controllers\JamPelajaranController::class)->parameters([
             'jam-pelajaran' => 'jamPelajaran'
         ]);
+        Route::get('jadwal-mapel/template', [\App\Http\Controllers\JadwalMapelController::class, 'template'])->name('jadwal-mapel.template');
+        Route::get('jadwal-mapel/export', [\App\Http\Controllers\JadwalMapelController::class, 'export'])->name('jadwal-mapel.export');
+        Route::post('jadwal-mapel/validate', [\App\Http\Controllers\JadwalMapelController::class, 'validateExcel'])->name('jadwal-mapel.validate');
+        Route::post('jadwal-mapel/import', [\App\Http\Controllers\JadwalMapelController::class, 'import'])->name('jadwal-mapel.import');
         Route::get('jadwal-mapel/fetch', [\App\Http\Controllers\JadwalMapelController::class, 'fetch'])->name('jadwal-mapel.fetch');
         Route::resource('jadwal-mapel', \App\Http\Controllers\JadwalMapelController::class)->only(['index', 'create', 'store']);
         Route::post('jadwal-piket/pengaturan', [\App\Http\Controllers\JadwalPiketController::class, 'updatePengaturan'])->name('jadwal-piket.pengaturan.update');

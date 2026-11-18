@@ -42,11 +42,10 @@ onMounted(async () => {
     <Card class="w-full">
         <CardHeader>
             <CardTitle class="flex gap-3">
-                <LockKeyhole class="size-4" />2FA recovery codes
+                <LockKeyhole class="size-4" />Kode Pemulihan 2FA
             </CardTitle>
             <CardDescription>
-                Recovery codes let you regain access if you lose your 2FA
-                device. Store them in a secure password manager.
+                Kode pemulihan memungkinkan Anda masuk jika kehilangan akses ke perangkat 2FA. Simpan kode ini di tempat yang aman.
             </CardDescription>
         </CardHeader>
         <CardContent>
@@ -58,8 +57,7 @@ onMounted(async () => {
                         :is="isRecoveryCodesVisible ? EyeOff : Eye"
                         class="size-4"
                     />
-                    {{ isRecoveryCodesVisible ? 'Hide' : 'View' }} recovery
-                    codes
+                    {{ isRecoveryCodesVisible ? 'Sembunyikan' : 'Lihat' }} Kode Pemulihan
                 </Button>
 
                 <Form
@@ -75,7 +73,7 @@ onMounted(async () => {
                         type="submit"
                         :disabled="processing"
                     >
-                        <RefreshCw /> Regenerate codes
+                        <RefreshCw /> Buat Ulang Kode
                     </Button>
                 </Form>
             </div>
@@ -111,10 +109,8 @@ onMounted(async () => {
                         </div>
                     </div>
                     <p class="text-xs text-muted-foreground select-none">
-                        Each recovery code can be used once to access your
-                        account and will be removed after use. If you need more,
-                        click
-                        <span class="font-bold">Regenerate codes</span> above.
+                        Setiap kode pemulihan hanya dapat digunakan satu kali untuk mengakses akun Anda dan akan hangus setelah digunakan. Jika Anda memerlukan kode baru, klik
+                        <span class="font-bold">Buat Ulang Kode</span> di atas.
                     </p>
                 </div>
             </div>

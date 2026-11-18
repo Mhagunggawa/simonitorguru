@@ -10,7 +10,6 @@ class JadwalMapel extends Model
 {
     use LogsActivity;
 
-    use \App\Traits\LogsActivity;
     protected $fillable = [
         'kelas_id',
         'mata_pelajaran_id',
@@ -22,4 +21,5 @@ class JadwalMapel extends Model
     public function mataPelajaran() { return $this->belongsTo(MataPelajaran::class); }
     public function guru() { return $this->belongsTo(User::class, 'guru_id'); }
     public function jamPelajarans() { return $this->belongsToMany(JamPelajaran::class, 'jadwal_mapel_jam_pelajaran'); }
+    public function rekapKehadirans() { return $this->hasMany(RekapKehadiran::class); }
 }

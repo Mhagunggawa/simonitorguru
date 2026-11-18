@@ -7,6 +7,10 @@ use App\Models\Kelas;
 use App\Models\MataPelajaran;
 use App\Models\JamPelajaran;
 use App\Models\User;
+use App\Exports\JadwalMapelTemplateExport;
+use App\Exports\JadwalMapelExport;
+use App\Imports\JadwalMapelImport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\DB;
@@ -103,5 +107,104 @@ class JadwalMapelController extends Controller
         });
 
         return redirect()->route('jadwal-mapel.index')->with('success', 'Jadwal Mata Pelajaran berhasil diperbarui.');
+    }
+
+    /**
+     * Download template Excel untuk import Jadwal Mapel
+     */
+    public function template()
+    {
+        return Excel::download(new JadwalMapelTemplateExport(), 'template_jadwal_mapel.xlsx');
+    }
+
+    /**
+     * Export data jadwal pelajaran ke Excel
+     */
+    public function export(Request $request)
+    {
+        $kelasId = $request->filled('kelas_id') ? (int) $request->kelas_id : null;
+        $namaKelas = $kelasId ? (Kelas::find($kelasId)?->nama_kelas ?? 'kelas') : 'semua';
+        $sanitizedNama = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $namaKelas);
+        $filename = 'jadwal_mapel_' . $sanitizedNama . '.xlsx';
+
+        return Excel::download(new JadwalMapelExport($kelasId), $filename);
+    }
+
+    /**
+     * Validasi data file Excel sebelum diimpor (Pre-check / Dry-run)
+     */
+    public function validateExcel(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
+            'mode' => 'nullable|in:replace,append,reset',
+        ], [
+            'file.required' => 'Silakan pilih file Excel terlebih dahulu.',
+            'file.mimes' => 'File harus berformat Excel (.xlsx, .xls) atau CSV.',
+            'file.max' => 'Ukuran file tidak boleh melebihi 10MB.',
+        ]);
+
+        try {
+            $mode = $request->input('mode', 'replace');
+            $validator = new JadwalMapelImport($mode, true);
+            Excel::import($validator, $request->file('file'));
+
+            return response()->json([
+                'success' => true,
+                'validation' => $validator->getValidationSummary(),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal membaca atau memvalidasi file Excel: ' . $e->getMessage(),
+            ], 422);
+        }
+    }
+
+    /**
+     * Import data jadwal pelajaran dari file Excel
+     */
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
+            'mode' => 'nullable|in:replace,append,reset',
+            'skip_invalid' => 'nullable',
+        ], [
+            'file.required' => 'Silakan pilih file Excel terlebih dahulu.',
+            'file.mimes' => 'File harus berformat Excel (.xlsx, .xls) atau CSV.',
+            'file.max' => 'Ukuran file tidak boleh melebihi 10MB.',
+        ]);
+
+        $mode = $request->input('mode', 'replace');
+        $skipInvalid = filter_var($request->input('skip_invalid', true), FILTER_VALIDATE_BOOLEAN);
+        $import = new JadwalMapelImport($mode, false, $skipInvalid);
+
+        try {
+            Excel::import($import, $request->file('file'));
+
+            if ($import->importedCount === 0) {
+                $errorMsg = 'Tidak ada jadwal yang berhasil diimpor.';
+                if (!empty($import->errors)) {
+                    $errorMsg .= ' ' . implode(' | ', array_slice($import->errors, 0, 5));
+                }
+                return redirect()->route('jadwal-mapel.index')->with('error', $errorMsg);
+            }
+
+            $message = "Berhasil mengimpor {$import->importedCount} sesi jadwal mapel ({$import->jamAttachedCount} jam pelajaran terhubung).";
+
+            if (!empty($import->affectedClasses)) {
+                $message .= " Kelas terdampak: " . implode(', ', array_slice($import->affectedClasses, 0, 5)) . (count($import->affectedClasses) > 5 ? ' dan lainnya.' : '.');
+            }
+
+            if ($import->skippedCount > 0) {
+                $sampleErrors = array_slice($import->errors, 0, 3);
+                $message .= " ({$import->skippedCount} baris tidak diimpor karena data tidak cocok: " . implode(' ', $sampleErrors) . ")";
+            }
+
+            return redirect()->route('jadwal-mapel.index')->with('success', $message);
+        } catch (\Throwable $e) {
+            return redirect()->route('jadwal-mapel.index')->with('error', 'Terjadi kesalahan saat memproses file Excel: ' . $e->getMessage());
+        }
     }
 }
