@@ -61,7 +61,7 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn () => $request->session()->get('error'),
             ],
             'pending_approvals_count' => fn () => (
-                $request->user() && in_array($request->user()->role, ['super admin', 'admin', 'wakasek'])
+                $request->user() && $request->user()->role === 'wakasek'
                 ? \App\Models\Kinerja::where('periode', 'Januari-Desember ' . \Carbon\Carbon::now()->year)
                     ->where(function($q) {
                         $q->where('status_tahap1', 'pending')

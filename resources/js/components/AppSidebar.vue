@@ -81,13 +81,17 @@ const masterDataItems = computed<NavItem[]>(() => {
             items.push({ title: 'Tipe Guru', href: '/tipe-guru' as any, icon: Briefcase });
         }
         items.push(
-            { title: 'Mata Pelajaran', href: '/mata-pelajaran' as any, icon: BookOpen },
-            { title: 'Jurusan', href: '/jurusan' as any, icon: GraduationCap },
-            { title: 'Tingkat Kelas', href: '/tingkat-kelas' as any, icon: School },
-            { title: 'Kelas', href: '/kelas' as any, icon: School },
-            { title: 'Manajemen Titik', href: '/titik' as any, icon: MapPin },
-            { title: 'Jam Pelajaran', href: '/jam-pelajaran' as any, icon: Clock }
+            { title: 'Mata Pelajaran', href: '/mata-pelajaran' as any, icon: BookOpen }
         );
+        if (page.props.auth?.user?.role === 'super admin') {
+            items.push(
+                { title: 'Jurusan', href: '/jurusan' as any, icon: GraduationCap },
+                { title: 'Tingkat Kelas', href: '/tingkat-kelas' as any, icon: School },
+                { title: 'Kelas', href: '/kelas' as any, icon: School },
+                { title: 'Manajemen Titik', href: '/titik' as any, icon: MapPin },
+                { title: 'Jam Pelajaran', href: '/jam-pelajaran' as any, icon: Clock }
+            );
+        }
     } 
     return items;
 });

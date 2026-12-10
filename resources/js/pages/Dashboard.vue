@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { dashboard } from '@/routes';
-import { Users, BookOpen, GraduationCap, School, ClipboardCheck, Calendar, Clock, Activity, Camera, Percent, AlertTriangle, BellRing, Folder, ExternalLink, ShieldCheck, CheckCircle2, Info, Download } from '@lucide/vue';
+import { Users, UserCheck, BookOpen, GraduationCap, School, ClipboardCheck, Calendar, Clock, Activity, Camera, Percent, AlertTriangle, BellRing, Folder, ExternalLink, ShieldCheck, CheckCircle2, Info, Download, MapPin, Plus, ArrowRight } from '@lucide/vue';
 import { computed } from 'vue';
 import { usePanduanModal } from '@/composables/usePanduanModal';
 
@@ -10,12 +10,50 @@ const { openPanduan } = usePanduanModal();
 const props = defineProps<{
     counts?: {
         users: number;
-        kelas: number;
+        pegawai_administrasi?: number;
+        kelas?: number;
         mata_pelajaran: number;
-        jurusan: number;
+        jurusan?: number;
+        jadwal_mapel?: number;
         jadwal_piket: number;
         jadwal_gms: number;
+        laporan_piket?: number;
+        laporan_gms?: number;
     };
+    adminData?: {
+        hari_ini: string;
+        jadwal_piket_hari_ini: Array<{
+            id: number;
+            guru_name: string;
+            titik_name: string;
+            jam_label: string;
+            waktu_range: string;
+        }>;
+        konfirmasi_gms_hari_ini: {
+            total_terjadwal: number;
+            sudah_absen: number;
+            belum_absen: number;
+            daftar_guru: Array<{
+                id: number;
+                user_id: number;
+                name: string;
+                status: string;
+                is_confirmed: boolean;
+            }>;
+        };
+        upacara_hari_ini: {
+            sudah_diisi: number;
+            total_peserta: number;
+            tanggal_terakhir: string | null;
+        };
+        users_terbaru: Array<{
+            id: number;
+            name: string;
+            email: string;
+            role: string;
+            created_at: string;
+        }>;
+    } | null;
     recentUsers?: Array<{
         id: number;
         name: string;
@@ -188,19 +226,40 @@ const informasi_tugas = computed(() => {
     return props.informasiTugas || 'Anda tidak memiliki jadwal piket maupun jadwal GMS.';
 });
 
-const baseCards = computed(() => [
+const adminCards = computed(() => [
+    { title: 'Users', count: props.counts?.users || 0, icon: Users, href: '/users', color: 'bg-emerald-500' },
+    { title: 'Pegawai Administrasi', count: props.counts?.pegawai_administrasi || 0, icon: UserCheck, href: '/pegawai-administrasi', color: 'bg-green-500' },
+    { title: 'Mata Pelajaran', count: props.counts?.mata_pelajaran || 0, icon: BookOpen, href: '/mata-pelajaran', color: 'bg-teal-500' },
+    { title: 'Data Jadwal Mapel', count: props.counts?.jadwal_mapel || 0, icon: Calendar, href: '/jadwal-mapel', color: 'bg-lime-500' },
+    { title: 'Data Jadwal Piket', count: props.counts?.jadwal_piket || 0, icon: ClipboardCheck, href: '/jadwal-piket', color: 'bg-green-600' },
+    { title: 'Data Jadwal GMS', count: props.counts?.jadwal_gms || 0, icon: Clock, href: '/jadwal-gms', color: 'bg-emerald-600' },
+]);
+
+const adminGmsProgress = computed(() => {
+    const total = props.adminData?.konfirmasi_gms_hari_ini?.total_terjadwal || 0;
+    const done = props.adminData?.konfirmasi_gms_hari_ini?.sudah_absen || 0;
+
+    if (total === 0) return 0;
+
+    return Math.min(100, Math.round((done / total) * 100));
+});
+
+const adminUpacaraProgress = computed(() => {
+    const total = props.adminData?.upacara_hari_ini?.total_peserta || 0;
+    const done = props.adminData?.upacara_hari_ini?.sudah_diisi || 0;
+
+    if (total === 0) return 0;
+
+    return Math.min(100, Math.round((done / total) * 100));
+});
+
+const superAdminCards = computed(() => [
     { title: 'Users', count: props.counts?.users || 0, icon: Users, href: '/users', color: 'bg-emerald-500' },
     { title: 'Kelas', count: props.counts?.kelas || 0, icon: School, href: '/kelas', color: 'bg-green-500' },
     { title: 'Mata Pelajaran', count: props.counts?.mata_pelajaran || 0, icon: BookOpen, href: '/mata-pelajaran', color: 'bg-teal-500' },
     { title: 'Jurusan', count: props.counts?.jurusan || 0, icon: GraduationCap, href: '/jurusan', color: 'bg-lime-500' },
     { title: 'Data Jadwal Piket', count: props.counts?.jadwal_piket || 0, icon: ClipboardCheck, href: '/jadwal-piket', color: 'bg-green-600' },
     { title: 'Data Jadwal GMS', count: props.counts?.jadwal_gms || 0, icon: Calendar, href: '/jadwal-gms', color: 'bg-emerald-600' },
-]);
-
-const adminCards = computed(() => baseCards.value);
-
-const superAdminCards = computed(() => [
-    ...baseCards.value,
     { title: 'Laporan Piket Masuk', count: props.counts?.laporan_piket || 0, icon: ClipboardCheck, href: '/laporan/piket', color: 'bg-teal-600' },
     { title: 'Laporan GMS Masuk', count: props.counts?.laporan_gms || 0, icon: Camera, href: '/laporan/gms', color: 'bg-lime-600' },
 ]);
@@ -366,71 +425,293 @@ const superAdminCards = computed(() => [
     </template>
 
     <template v-else-if="$page.props.auth.user.role === 'admin'">
-        <div class="flex flex-col gap-6 lg:gap-8 p-4 md:p-6 max-w-[1600px] mx-auto w-full">
-            <!-- Area Utama (Full Width untuk Admin) -->
-            <div class="flex-1 space-y-8 w-full">
-                
+        <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 p-4 md:p-6 max-w-[1600px] mx-auto w-full">
+            <!-- Area Kiri (Banner + Statistik + Pintasan + Jadwal Piket Hari Ini) -->
+            <div class="flex-1 space-y-6 lg:space-y-8 lg:w-2/3">
                 <!-- Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-400 shadow-xl border border-emerald-400/20">
                     <div class="absolute inset-0 bg-white/10 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
                     <div class="relative flex items-center justify-between p-6 md:p-8 lg:px-10 lg:py-8">
                         <div class="text-white space-y-2 lg:space-y-3">
-                            <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Halo, {{ $page.props.auth.user.name }} 👋</h1>
-                            <p class="text-emerald-50 font-medium opacity-90">{{ currentDate }}</p>
-                            <p class="text-sm text-emerald-50 max-w-md mt-2 leading-relaxed">
-                                Selamat datang di panel Administrator Simonitorguru. Kelola data master dan atur jadwal kegiatan akademik dengan mudah dari sini.
+                            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight md:text-4xl">Halo, {{ $page.props.auth.user.name }} 👋</h1>
+                            <p class="text-emerald-50 font-medium opacity-90 text-sm sm:text-base">{{ currentDate }}</p>
+                            <p class="text-xs sm:text-sm text-emerald-50 max-w-md mt-2 leading-relaxed">
+                                Selamat datang di panel Administrator Simonitorguru. Kelola pengguna, jadwal akademik, konfirmasi GMS, dan absensi upacara dari sini.
                             </p>
                         </div>
                         <div class="hidden sm:block right-0 transform translate-x-4">
-                            <img src="/images/iconedu.png" alt="Edu Icon" class="w-40 h-40 md:w-48 md:h-48 object-contain drop-shadow-2xl" onerror="this.style.display='none'">
+                            <img src="/images/iconedu.png" alt="Edu Icon" class="w-36 h-36 md:w-44 md:h-44 object-contain drop-shadow-2xl" onerror="this.style.display='none'">
                         </div>
                     </div>
                 </div>
 
-                <!-- Bento Grid Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-5">
-                    <Link 
-                        v-for="card in adminCards" 
-                        :key="card.title" 
+                <!-- Bento Grid Cards (6 kartu sesuai hak akses admin) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+                    <Link
+                        v-for="card in adminCards"
+                        :key="card.title"
                         :href="card.href"
                         class="group relative overflow-hidden rounded-2xl bg-card border border-sidebar-border/70 p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1 hover:border-emerald-500/30"
                     >
                         <div class="relative z-10 flex flex-col h-full justify-between gap-4">
-                            <div class="flex items-start justify-between">
+                            <div class="flex items-start justify-between gap-2">
                                 <div class="mt-1">
                                     <p class="text-sm font-semibold text-muted-foreground">{{ card.title }}</p>
-                                    <h3 class="text-4xl font-bold tracking-tight text-slate-800 dark:text-slate-100 mt-2">{{ card.count }}</h3>
+                                    <h3 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-800 dark:text-slate-100 mt-2">{{ card.count }}</h3>
                                 </div>
-                                <div class="p-2 rounded-xl text-white shadow-sm" :class="card.color">
+                                <div class="p-2.5 rounded-xl text-white shadow-sm shrink-0" :class="card.color">
                                     <component :is="card.icon" class="w-5 h-5" />
                                 </div>
                             </div>
                         </div>
                     </Link>
                 </div>
-                
-                <!-- Pintasan Cepat -->
-                <div class="mt-8">
-                    <h2 class="text-xl font-bold tracking-tight mb-4 text-foreground">Pintasan Cepat Jadwal</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                <!-- Pintasan Cepat Operasional -->
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3.5 text-foreground">Pintasan Cepat Operasional</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
                         <Link href="/jadwal-mapel" class="flex items-center gap-3 p-4 rounded-2xl bg-card border border-sidebar-border/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-emerald-500/30 transition-all">
-                            <div class="p-2.5 rounded-lg bg-teal-100 text-teal-600 dark:bg-teal-900/40 dark:text-teal-400">
+                            <div class="p-2.5 rounded-xl bg-teal-100 text-teal-600 dark:bg-teal-900/40 dark:text-teal-400 shrink-0">
                                 <Calendar class="w-5 h-5" />
                             </div>
-                            <span class="font-semibold text-sm">Jadwal Mapel</span>
+                            <div class="min-w-0">
+                                <span class="font-semibold text-sm block truncate">Jadwal Mapel</span>
+                                <span class="text-[11px] text-muted-foreground">Kelola &amp; import</span>
+                            </div>
                         </Link>
                         <Link href="/jadwal-piket" class="flex items-center gap-3 p-4 rounded-2xl bg-card border border-sidebar-border/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-emerald-500/30 transition-all">
-                            <div class="p-2.5 rounded-lg bg-green-100 text-green-600 dark:bg-green-900/40 dark:text-green-400">
+                            <div class="p-2.5 rounded-xl bg-green-100 text-green-600 dark:bg-green-900/40 dark:text-green-400 shrink-0">
                                 <ClipboardCheck class="w-5 h-5" />
                             </div>
-                            <span class="font-semibold text-sm">Jadwal Piket</span>
-                        </Link>
-                        <Link href="/jadwal-gms" class="flex items-center gap-3 p-4 rounded-2xl bg-card border border-sidebar-border/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-emerald-500/30 transition-all">
-                            <div class="p-2.5 rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400">
-                                <Clock class="w-5 h-5" />
+                            <div class="min-w-0">
+                                <span class="font-semibold text-sm block truncate">Jadwal Piket</span>
+                                <span class="text-[11px] text-muted-foreground">Plotting piket</span>
                             </div>
-                            <span class="font-semibold text-sm">Jadwal GMS</span>
                         </Link>
+                        <Link href="/konfirmasi-gms" class="flex items-center gap-3 p-4 rounded-2xl bg-card border border-sidebar-border/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-emerald-500/30 transition-all">
+                            <div class="p-2.5 rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400 shrink-0">
+                                <CheckCircle2 class="w-5 h-5" />
+                            </div>
+                            <div class="min-w-0">
+                                <span class="font-semibold text-sm block truncate">Konfirmasi GMS</span>
+                                <span class="text-[11px] text-muted-foreground">Validasi harian</span>
+                            </div>
+                        </Link>
+                        <Link href="/absensi-upacara" class="flex items-center gap-3 p-4 rounded-2xl bg-card border border-sidebar-border/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-emerald-500/30 transition-all">
+                            <div class="p-2.5 rounded-xl bg-lime-100 text-lime-700 dark:bg-lime-900/40 dark:text-lime-400 shrink-0">
+                                <Users class="w-5 h-5" />
+                            </div>
+                            <div class="min-w-0">
+                                <span class="font-semibold text-sm block truncate">Absensi Upacara</span>
+                                <span class="text-[11px] text-muted-foreground">Input kehadiran</span>
+                            </div>
+                        </Link>
+                    </div>
+                </div>
+
+                <!-- Jadwal Piket Hari Ini -->
+                <div class="rounded-2xl border border-sidebar-border/70 bg-card shadow-sm overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-sidebar-border/50 bg-slate-50/50 dark:bg-slate-900/20">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400">
+                                <ClipboardCheck class="w-5 h-5" />
+                            </div>
+                            <div>
+                                <h2 class="font-semibold text-base sm:text-lg leading-tight">Jadwal Piket Hari Ini</h2>
+                                <p class="text-xs text-muted-foreground">Pembagian guru piket aktif pada {{ adminData?.hari_ini || 'hari ini' }}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <Link
+                                href="/jadwal-piket/create"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+                            >
+                                <Plus class="w-3.5 h-3.5" />
+                                <span>Tambah</span>
+                            </Link>
+                            <Link
+                                href="/jadwal-piket"
+                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-border bg-background hover:bg-muted text-foreground transition-colors"
+                            >
+                                <span>Lihat Semua</span>
+                                <ArrowRight class="w-3.5 h-3.5" />
+                            </Link>
+                        </div>
+                    </div>
+
+                    <div v-if="adminData?.jadwal_piket_hari_ini && adminData.jadwal_piket_hari_ini.length > 0" class="divide-y divide-sidebar-border/50">
+                        <div
+                            v-for="item in adminData.jadwal_piket_hari_ini"
+                            :key="item.id"
+                            class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 sm:px-5 py-3.5 hover:bg-muted/40 transition-colors"
+                        >
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400 font-bold text-xs">
+                                    {{ getInitials(item.guru_name) }}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-semibold text-sm text-foreground truncate">{{ item.guru_name }}</div>
+                                    <div class="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
+                                        <MapPin class="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                                        <span class="truncate">{{ item.titik_name }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 pl-12 sm:pl-0 shrink-0">
+                                <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-md">
+                                    {{ item.jam_label }}
+                                </span>
+                                <span class="text-[11px] text-muted-foreground font-mono">{{ item.waktu_range }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="p-8 text-center text-sm text-muted-foreground flex flex-col items-center gap-2">
+                        <ClipboardCheck class="w-8 h-8 opacity-25" />
+                        <p class="font-medium text-foreground">Belum ada jadwal piket untuk hari ini</p>
+                        <p class="text-xs max-w-xs">Anda dapat menambahkan jadwal piket baru melalui halaman Jadwal Piket.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Vertikal Kanan (Konfirmasi GMS, Absensi Upacara, Pengguna Terbaru) -->
+            <div class="flex flex-col gap-6 lg:w-1/3">
+                <!-- Konfirmasi GMS Hari Ini -->
+                <div class="rounded-2xl border border-sidebar-border/70 bg-card shadow-sm overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-sidebar-border/50 bg-slate-50/50 dark:bg-slate-900/20 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <CheckCircle2 class="w-5 h-5 text-emerald-500 shrink-0" />
+                            <div>
+                                <h2 class="font-semibold text-base leading-tight">Konfirmasi GMS</h2>
+                                <p class="text-[11px] text-muted-foreground">Jadwal hari {{ adminData?.hari_ini || 'ini' }}</p>
+                            </div>
+                        </div>
+                        <Link href="/konfirmasi-gms" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
+                            <span>Buka</span>
+                            <ArrowRight class="w-3.5 h-3.5" />
+                        </Link>
+                    </div>
+
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="rounded-xl bg-muted/50 p-2.5 border border-border/50">
+                                <div class="text-lg font-bold text-foreground">{{ adminData?.konfirmasi_gms_hari_ini?.total_terjadwal || 0 }}</div>
+                                <div class="text-[10px] font-medium text-muted-foreground">Terjadwal</div>
+                            </div>
+                            <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 p-2.5 border border-emerald-200/70 dark:border-emerald-800/60">
+                                <div class="text-lg font-bold text-emerald-700 dark:text-emerald-400">{{ adminData?.konfirmasi_gms_hari_ini?.sudah_absen || 0 }}</div>
+                                <div class="text-[10px] font-medium text-emerald-700/80 dark:text-emerald-300">Tercatat</div>
+                            </div>
+                            <div class="rounded-xl bg-amber-50 dark:bg-amber-950/30 p-2.5 border border-amber-200/70 dark:border-amber-800/60">
+                                <div class="text-lg font-bold text-amber-700 dark:text-amber-400">{{ adminData?.konfirmasi_gms_hari_ini?.belum_absen || 0 }}</div>
+                                <div class="text-[10px] font-medium text-amber-700/80 dark:text-amber-300">Belum</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-muted-foreground font-medium">Progres Konfirmasi</span>
+                                <span class="font-bold text-emerald-600 dark:text-emerald-400">{{ adminGmsProgress }}%</span>
+                            </div>
+                            <div class="h-2 w-full rounded-full bg-muted overflow-hidden">
+                                <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" :style="{ width: `${adminGmsProgress}%` }"></div>
+                            </div>
+                        </div>
+
+                        <div v-if="adminData?.konfirmasi_gms_hari_ini?.daftar_guru?.length" class="divide-y divide-sidebar-border/50 border-t border-sidebar-border/50 pt-1">
+                            <div
+                                v-for="guru in adminData.konfirmasi_gms_hari_ini.daftar_guru"
+                                :key="guru.id"
+                                class="flex items-center justify-between gap-2 py-2.5 text-xs"
+                            >
+                                <span class="font-medium text-foreground truncate">{{ guru.name }}</span>
+                                <span
+                                    class="px-2 py-0.5 rounded-md font-semibold text-[10px] shrink-0 border"
+                                    :class="guru.is_confirmed
+                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
+                                        : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'"
+                                >
+                                    {{ guru.status }}
+                                </span>
+                            </div>
+                        </div>
+                        <div v-else class="text-xs text-muted-foreground italic text-center py-2">
+                            Tidak ada jadwal GMS untuk hari {{ adminData?.hari_ini || 'ini' }}.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Absensi Upacara -->
+                <div class="rounded-2xl border border-sidebar-border/70 bg-card shadow-sm p-4 sm:p-5 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <div class="p-2 rounded-xl bg-lime-100 text-lime-700 dark:bg-lime-900/40 dark:text-lime-400">
+                                <Users class="w-4 h-4" />
+                            </div>
+                            <div>
+                                <h2 class="font-semibold text-base leading-tight">Absensi Upacara</h2>
+                                <p class="text-[11px] text-muted-foreground">Status pencatatan hari ini</p>
+                            </div>
+                        </div>
+                        <Link href="/absensi-upacara" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
+                            <span>Kelola</span>
+                            <ArrowRight class="w-3.5 h-3.5" />
+                        </Link>
+                    </div>
+
+                    <div class="rounded-xl bg-muted/40 border border-border/50 p-3.5 space-y-2">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-muted-foreground">Tercatat Hari Ini</span>
+                            <span class="text-sm font-bold text-foreground">
+                                {{ adminData?.upacara_hari_ini?.sudah_diisi || 0 }} / {{ adminData?.upacara_hari_ini?.total_peserta || 0 }} peserta
+                            </span>
+                        </div>
+                        <div class="h-2 w-full rounded-full bg-muted overflow-hidden">
+                            <div class="h-full rounded-full bg-lime-500 transition-all duration-300" :style="{ width: `${adminUpacaraProgress}%` }"></div>
+                        </div>
+                        <p class="text-[11px] text-muted-foreground">
+                            Terakhir diisi:
+                            <strong class="text-foreground">
+                                {{ adminData?.upacara_hari_ini?.tanggal_terakhir ? new Date(adminData.upacara_hari_ini.tanggal_terakhir).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Belum ada data' }}
+                            </strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pengguna Terbaru -->
+                <div class="rounded-2xl border border-sidebar-border/70 bg-card shadow-sm overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-sidebar-border/50 bg-slate-50/50 dark:bg-slate-900/20 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <UserCheck class="w-5 h-5 text-teal-500 shrink-0" />
+                            <h2 class="font-semibold text-base">Pengguna Terbaru</h2>
+                        </div>
+                        <Link href="/users" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
+                            <span>Semua</span>
+                            <ArrowRight class="w-3.5 h-3.5" />
+                        </Link>
+                    </div>
+                    <div v-if="adminData?.users_terbaru && adminData.users_terbaru.length > 0" class="divide-y divide-sidebar-border/50">
+                        <div
+                            v-for="u in adminData.users_terbaru"
+                            :key="u.id"
+                            class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 hover:bg-muted/40 transition-colors"
+                        >
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 font-bold text-xs">
+                                    {{ getInitials(u.name) }}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-medium text-foreground truncate">{{ u.name }}</div>
+                                    <div class="text-[11px] text-muted-foreground truncate">{{ u.email }}</div>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md bg-muted text-muted-foreground border border-border/60 shrink-0">
+                                {{ u.role }}
+                            </span>
+                        </div>
+                    </div>
+                    <div v-else class="p-6 text-center text-xs text-muted-foreground italic">
+                        Belum ada data pengguna.
                     </div>
                 </div>
             </div>
@@ -724,8 +1005,6 @@ const superAdminCards = computed(() => [
                             <span class="text-xs text-muted-foreground">Observasi & Tahapan</span>
                         </div>
                     </Link>
-
-
 
                     <Link href="/pelaporan-piket" class="flex items-center gap-3 p-4 rounded-2xl bg-card border border-sidebar-border/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-amber-500/30 transition-all group">
                         <div class="p-2.5 rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400 group-hover:scale-105 transition-transform">

@@ -46,18 +46,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('mata-pelajaran', \App\Http\Controllers\MataPelajaranController::class)->parameters([
             'mata-pelajaran' => 'mataPelajaran'
         ]);
-        Route::resource('jurusan', \App\Http\Controllers\JurusanController::class);
-        Route::resource('kelas', \App\Http\Controllers\KelasController::class)->parameters([
-            'kelas' => 'kelas'
-        ]);
-        Route::resource('tingkat-kelas', \App\Http\Controllers\TingkatKelasController::class)->parameters([
-            'tingkat-kelas' => 'tingkatKelas'
-        ]);
-        
-        Route::resource('titik', \App\Http\Controllers\TitikController::class);
-        Route::resource('jam-pelajaran', \App\Http\Controllers\JamPelajaranController::class)->parameters([
-            'jam-pelajaran' => 'jamPelajaran'
-        ]);
         Route::get('jadwal-mapel/template', [\App\Http\Controllers\JadwalMapelController::class, 'template'])->name('jadwal-mapel.template');
         Route::get('jadwal-mapel/export', [\App\Http\Controllers\JadwalMapelController::class, 'export'])->name('jadwal-mapel.export');
         Route::post('jadwal-mapel/validate', [\App\Http\Controllers\JadwalMapelController::class, 'validateExcel'])->name('jadwal-mapel.validate');
@@ -81,6 +69,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['role:super admin'])->group(function () {
         Route::resource('tipe-guru', \App\Http\Controllers\TipeGuruController::class)->parameters([
             'tipe-guru' => 'tipeGuru'
+        ]);
+        Route::resource('jurusan', \App\Http\Controllers\JurusanController::class);
+        Route::resource('tingkat-kelas', \App\Http\Controllers\TingkatKelasController::class)->parameters([
+            'tingkat-kelas' => 'tingkatKelas'
+        ]);
+        Route::resource('kelas', \App\Http\Controllers\KelasController::class)->parameters([
+            'kelas' => 'kelas'
+        ]);
+        Route::resource('titik', \App\Http\Controllers\TitikController::class);
+        Route::resource('jam-pelajaran', \App\Http\Controllers\JamPelajaranController::class)->parameters([
+            'jam-pelajaran' => 'jamPelajaran'
         ]);
 
         Route::get('pengaturan', [\App\Http\Controllers\SettinganController::class, 'index'])->name('pengaturan.index');
