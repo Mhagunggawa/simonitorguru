@@ -20,8 +20,10 @@ import {
     RotateCcw,
     Users,
     ImageIcon,
+    ImageDown,
     ExternalLink
 } from '@lucide/vue';
+import DownloadFotoModal from '@/components/DownloadFotoModal.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -65,6 +67,7 @@ const toggleAccordion = (id: string | number) => {
 
 const selectedItem = ref<any>(null);
 const isModalOpen = ref(false);
+const isDownloadFotoOpen = ref(false);
 
 const openDetail = (item: any) => {
     selectedItem.value = item;
@@ -262,24 +265,35 @@ const getStatusBadgeClass = (status: string) => {
                 </Button>
             </div>
 
-            <div class="flex gap-2 w-full md:w-auto ml-auto">
+            <div class="flex items-center gap-2 w-full md:w-auto justify-end ml-auto">
+                <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    @click="isDownloadFotoOpen = true"
+                    class="h-10 w-10 border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 shadow-xs transition-colors cursor-pointer"
+                    title="Unduh Foto Dokumentasi Piket (.zip)"
+                    aria-label="Unduh Foto Dokumentasi Piket"
+                >
+                    <ImageDown class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                </Button>
                 <a 
                     :href="exportPdfUrl" 
                     target="_blank" 
-                    class="inline-flex items-center gap-1.5 justify-center whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-3.5 py-2 shadow-xs transition-colors cursor-pointer"
+                    class="inline-flex items-center justify-center rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 w-10 shadow-xs transition-colors cursor-pointer"
                     title="Export PDF Laporan Piket Sesuai Filter"
+                    aria-label="Export PDF Laporan Piket"
                 >
                     <FileText class="w-4 h-4 text-rose-500" />
-                    <span>PDF</span>
                 </a>
                 <a 
                     :href="exportExcelUrl" 
                     target="_blank" 
-                    class="inline-flex items-center gap-1.5 justify-center whitespace-nowrap rounded-md text-sm font-medium border border-emerald-200 bg-background text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 h-10 px-3.5 py-2 shadow-xs transition-colors cursor-pointer"
+                    class="inline-flex items-center justify-center rounded-md border border-emerald-200 dark:border-emerald-800 bg-background text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 h-10 w-10 shadow-xs transition-colors cursor-pointer"
                     title="Export Excel Laporan Piket Sesuai Filter"
+                    aria-label="Export Excel Laporan Piket"
                 >
                     <FileSpreadsheet class="w-4 h-4 text-emerald-600" />
-                    <span>Excel</span>
                 </a>
             </div>
         </div>
@@ -711,5 +725,16 @@ const getStatusBadgeClass = (status: string) => {
                 </div>
             </DialogContent>
         </Dialog>
+        <!-- Modal Unduh Foto Dokumentasi Piket -->
+        <DownloadFotoModal
+            v-model:open="isDownloadFotoOpen"
+            title="Unduh Foto Dokumentasi Piket"
+            description="Pilih periode foto dokumentasi laporan piket kelas yang ingin diunduh dalam 1 file arsip .zip."
+            endpoint="/laporan/piket/export-foto"
+            :available-years="available_years"
+            :default-year="filterTahun"
+            :default-month="filterBulan"
+            fallback-filename="foto-dokumentasi-piket.zip"
+        />
     </div>
 </template>

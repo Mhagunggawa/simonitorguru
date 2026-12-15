@@ -8,7 +8,9 @@ use App\Models\RekapKehadiran;
 use App\Models\AbsensiGms;
 use App\Models\JadwalPiket;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
+use ZipArchive;
 
 class LaporanController extends Controller
 {
@@ -805,5 +807,231 @@ class LaporanController extends Controller
         }
 
         return 'Semua Data';
+    }
+
+    public function exportPiketFoto(Request $request)
+    {
+        [$startDate, $endDate, $periodSlug] = $this->resolveFotoExportPeriod($request);
+
+        $records = RekapKehadiran::whereNotNull('jadwal_piket_id')
+            ->whereNotNull('foto_dokumentasi')
+            ->where('foto_dokumentasi', '!=', '')
+            ->whereHas('jadwalPiket', function ($q) use ($startDate, $endDate) {
+                $q->whereDate('tanggal_piket', '>=', $startDate->toDateString())
+                    ->whereDate('tanggal_piket', '<=', $endDate->toDateString());
+            })
+            ->with(['jadwalPiket.guruPiket:id,name'])
+            ->orderBy('id', 'asc')
+            ->get();
+
+        $photos = [];
+        $seenTeacherDates = [];
+
+        foreach ($records as $record) {
+            $jadwalPiket = $record->jadwalPiket;
+            if (! $jadwalPiket || ! $jadwalPiket->tanggal_piket) {
+                continue;
+            }
+
+            $tanggal = Carbon::parse($jadwalPiket->tanggal_piket)->format('Y-m-d');
+            $guruId = $jadwalPiket->guru_piket_id ?? 0;
+            $guruName = $jadwalPiket->guruPiket?->name ?? 'Guru Piket';
+            $dedupeKey = "{$guruId}|{$tanggal}";
+
+            if (isset($seenTeacherDates[$dedupeKey])) {
+                continue;
+            }
+
+            $resolvedPath = $this->resolvePublicStoragePhotoPath($record->foto_dokumentasi);
+            if (! $resolvedPath) {
+                continue;
+            }
+
+            $seenTeacherDates[$dedupeKey] = true;
+            $photos[] = [
+                'path' => $resolvedPath,
+                'guru_name' => $guruName,
+                'tanggal' => $tanggal,
+            ];
+        }
+
+        if (empty($photos)) {
+            return response()->json([
+                'message' => 'Tidak ada foto dokumentasi piket yang ditemukan pada periode yang dipilih.',
+            ], 404);
+        }
+
+        return $this->streamPhotosAsZip($photos, "foto-dokumentasi-piket-{$periodSlug}.zip");
+    }
+
+    public function exportGmsFoto(Request $request)
+    {
+        [$startDate, $endDate, $periodSlug] = $this->resolveFotoExportPeriod($request);
+
+        $records = AbsensiGms::whereNotNull('foto_bukti')
+            ->where('foto_bukti', '!=', '')
+            ->whereDate('tanggal', '>=', $startDate->toDateString())
+            ->whereDate('tanggal', '<=', $endDate->toDateString())
+            ->with(['user:id,name'])
+            ->orderBy('tanggal', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
+
+        $photos = [];
+        $seenTeacherDates = [];
+
+        foreach ($records as $record) {
+            if (! $record->tanggal) {
+                continue;
+            }
+
+            $tanggal = Carbon::parse($record->tanggal)->format('Y-m-d');
+            $userId = $record->user_id ?? 0;
+            $guruName = $record->user?->name ?? 'Guru GMS';
+            $dedupeKey = "{$userId}|{$tanggal}";
+
+            if (isset($seenTeacherDates[$dedupeKey])) {
+                continue;
+            }
+
+            $resolvedPath = $this->resolvePublicStoragePhotoPath($record->foto_bukti);
+            if (! $resolvedPath) {
+                continue;
+            }
+
+            $seenTeacherDates[$dedupeKey] = true;
+            $photos[] = [
+                'path' => $resolvedPath,
+                'guru_name' => $guruName,
+                'tanggal' => $tanggal,
+            ];
+        }
+
+        if (empty($photos)) {
+            return response()->json([
+                'message' => 'Tidak ada foto dokumentasi GMS yang ditemukan pada periode yang dipilih.',
+            ], 404);
+        }
+
+        return $this->streamPhotosAsZip($photos, "foto-dokumentasi-gms-{$periodSlug}.zip");
+    }
+
+    private function resolveFotoExportPeriod(Request $request): array
+    {
+        $validated = $request->validate([
+            'filter_type' => ['required', 'in:bulan,kustom,tahun'],
+            'filter_tahun' => ['required_if:filter_type,bulan,tahun', 'nullable', 'integer', 'min:2000', 'max:2100'],
+            'filter_bulan' => ['required_if:filter_type,bulan', 'nullable', 'integer', 'min:1', 'max:12'],
+            'start_date' => ['required_if:filter_type,kustom', 'nullable', 'date'],
+            'end_date' => ['required_if:filter_type,kustom', 'nullable', 'date', 'after_or_equal:start_date'],
+        ], [
+            'filter_type.required' => 'Pilih jenis periode unduhan terlebih dahulu.',
+            'filter_type.in' => 'Jenis periode unduhan tidak valid.',
+            'start_date.required_if' => 'Tanggal mulai wajib diisi untuk periode kustom.',
+            'end_date.required_if' => 'Tanggal sampai wajib diisi untuk periode kustom.',
+            'end_date.after_or_equal' => 'Tanggal sampai harus sama atau setelah tanggal mulai.',
+        ]);
+
+        $filterType = $validated['filter_type'];
+
+        if ($filterType === 'bulan') {
+            $tahun = (int) $validated['filter_tahun'];
+            $bulan = (int) $validated['filter_bulan'];
+            $start = Carbon::create($tahun, $bulan, 1)->startOfDay();
+            $end = $start->copy()->endOfMonth()->endOfDay();
+            $slug = sprintf('%04d-%02d', $tahun, $bulan);
+
+            return [$start, $end, $slug];
+        }
+
+        if ($filterType === 'tahun') {
+            $tahun = (int) $validated['filter_tahun'];
+            $start = Carbon::create($tahun, 1, 1)->startOfDay();
+            $end = Carbon::create($tahun, 12, 31)->endOfDay();
+
+            return [$start, $end, (string) $tahun];
+        }
+
+        $start = Carbon::parse($validated['start_date'])->startOfDay();
+        $end = Carbon::parse($validated['end_date'])->endOfDay();
+        $slug = $start->format('Y-m-d') . '_sd_' . $end->format('Y-m-d');
+
+        return [$start, $end, $slug];
+    }
+
+    private function resolvePublicStoragePhotoPath(?string $rawPath): ?string
+    {
+        if (! $rawPath) {
+            return null;
+        }
+
+        $normalized = ltrim($rawPath, '/');
+        if (str_starts_with($normalized, 'storage/')) {
+            $normalized = substr($normalized, strlen('storage/'));
+        }
+
+        if (! Storage::disk('public')->exists($normalized)) {
+            return null;
+        }
+
+        $fullPath = Storage::disk('public')->path($normalized);
+
+        return is_file($fullPath) ? $fullPath : null;
+    }
+
+    private function sanitizePhotoFilename(string $name): string
+    {
+        $sanitized = preg_replace('/[\\\\\/:*?"<>|]+/', '', $name);
+        $sanitized = preg_replace('/\s+/', ' ', trim((string) $sanitized));
+
+        return $sanitized !== '' ? $sanitized : 'Guru';
+    }
+
+    private function streamPhotosAsZip(array $photos, string $downloadFileName)
+    {
+        if (! class_exists(ZipArchive::class)) {
+            return response()->json([
+                'message' => 'Ekstensi PHP ZipArchive tidak tersedia di server.',
+            ], 500);
+        }
+
+        $tempDir = storage_path('app/temp-exports');
+        if (! is_dir($tempDir)) {
+            mkdir($tempDir, 0755, true);
+        }
+
+        $zipPath = $tempDir . DIRECTORY_SEPARATOR . uniqid('foto_export_', true) . '.zip';
+        $zip = new ZipArchive();
+
+        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            return response()->json([
+                'message' => 'Gagal membuat file arsip ZIP.',
+            ], 500);
+        }
+
+        $usedEntries = [];
+
+        foreach ($photos as $photo) {
+            $extension = strtolower(pathinfo($photo['path'], PATHINFO_EXTENSION) ?: 'jpg');
+            $baseName = $this->sanitizePhotoFilename($photo['guru_name']) . '-' . $photo['tanggal'];
+            $entryName = "{$baseName}.{$extension}";
+
+            if (isset($usedEntries[strtolower($entryName)])) {
+                $counter = 2;
+                while (isset($usedEntries[strtolower("{$baseName}-{$counter}.{$extension}")])) {
+                    $counter++;
+                }
+                $entryName = "{$baseName}-{$counter}.{$extension}";
+            }
+
+            $usedEntries[strtolower($entryName)] = true;
+            $zip->addFile($photo['path'], $entryName);
+        }
+
+        $zip->close();
+
+        return response()->download($zipPath, $downloadFileName, [
+            'Content-Type' => 'application/zip',
+        ])->deleteFileAfterSend(true);
     }
 }

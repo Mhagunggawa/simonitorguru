@@ -2,7 +2,8 @@
 import { ref, watch } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 import debounce from 'lodash/debounce';
-import { Search, ChevronDown, ChevronUp, Eye, Clock, Calendar, ShieldCheck, FileText, UserCheck } from '@lucide/vue';
+import { Search, ChevronDown, ChevronUp, Eye, Clock, Calendar, ShieldCheck, FileText, FileSpreadsheet, UserCheck, ImageDown } from '@lucide/vue';
+import DownloadFotoModal from '@/components/DownloadFotoModal.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -45,6 +46,7 @@ const toggleAccordion = (id: number) => {
 
 const selectedItem = ref<any>(null);
 const isModalOpen = ref(false);
+const isDownloadFotoOpen = ref(false);
 
 const openDetail = (item: any) => {
     selectedItem.value = item;
@@ -201,12 +203,35 @@ const getItemStatus = (item: any): string => {
                 </template>
             </div>
 
-            <div class="flex gap-2 w-full md:w-auto ml-auto">
-                <a :href="`/laporan/gms/export-pdf?search=${search}&status=${filterStatus}&filter_type=${filterType}&filter_semester=${filterSemester}&filter_tahun=${filterTahun}&filter_bulan=${filterBulan}&filter_minggu=${filterMinggu}&start_date=${startDate}&end_date=${endDate}`" target="_blank" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
-                    PDF
+            <div class="flex items-center gap-2 w-full md:w-auto justify-end ml-auto">
+                <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    @click="isDownloadFotoOpen = true"
+                    class="h-10 w-10 border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 shadow-xs transition-colors cursor-pointer"
+                    title="Unduh Foto Dokumentasi GMS (.zip)"
+                    aria-label="Unduh Foto Dokumentasi GMS"
+                >
+                    <ImageDown class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                </Button>
+                <a
+                    :href="`/laporan/gms/export-pdf?search=${search}&status=${filterStatus}&filter_type=${filterType}&filter_semester=${filterSemester}&filter_tahun=${filterTahun}&filter_bulan=${filterBulan}&filter_minggu=${filterMinggu}&start_date=${startDate}&end_date=${endDate}`"
+                    target="_blank"
+                    class="inline-flex items-center justify-center rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 w-10 shadow-xs transition-colors cursor-pointer"
+                    title="Export PDF Laporan GMS Sesuai Filter"
+                    aria-label="Export PDF Laporan GMS"
+                >
+                    <FileText class="w-4 h-4 text-rose-500" />
                 </a>
-                <a :href="`/laporan/gms/export-excel?search=${search}&status=${filterStatus}&filter_type=${filterType}&filter_semester=${filterSemester}&filter_tahun=${filterTahun}&filter_bulan=${filterBulan}&filter_minggu=${filterMinggu}&start_date=${startDate}&end_date=${endDate}`" target="_blank" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium border border-emerald-200 bg-background text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 h-10 px-4 py-2">
-                    Excel
+                <a
+                    :href="`/laporan/gms/export-excel?search=${search}&status=${filterStatus}&filter_type=${filterType}&filter_semester=${filterSemester}&filter_tahun=${filterTahun}&filter_bulan=${filterBulan}&filter_minggu=${filterMinggu}&start_date=${startDate}&end_date=${endDate}`"
+                    target="_blank"
+                    class="inline-flex items-center justify-center rounded-md border border-emerald-200 dark:border-emerald-800 bg-background text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 h-10 w-10 shadow-xs transition-colors cursor-pointer"
+                    title="Export Excel Laporan GMS Sesuai Filter"
+                    aria-label="Export Excel Laporan GMS"
+                >
+                    <FileSpreadsheet class="w-4 h-4 text-emerald-600" />
                 </a>
             </div>
         </div>
@@ -388,5 +413,16 @@ const getItemStatus = (item: any): string => {
                 </div>
             </DialogContent>
         </Dialog>
+        <!-- Modal Unduh Foto Dokumentasi GMS -->
+        <DownloadFotoModal
+            v-model:open="isDownloadFotoOpen"
+            title="Unduh Foto Dokumentasi GMS"
+            description="Pilih periode foto bukti absensi GMS yang ingin diunduh dalam 1 file arsip .zip."
+            endpoint="/laporan/gms/export-foto"
+            :available-years="available_years"
+            :default-year="Number(filterTahun)"
+            :default-month="Number(filterBulan)"
+            fallback-filename="foto-dokumentasi-gms.zip"
+        />
     </div>
 </template>

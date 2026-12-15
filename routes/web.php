@@ -94,6 +94,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('laporan/piket', [\App\Http\Controllers\LaporanController::class, 'piket'])->name('laporan.piket');
         Route::get('laporan/piket/export-pdf', [\App\Http\Controllers\LaporanController::class, 'exportPiketPdf'])->name('laporan.piket.export.pdf');
         Route::get('laporan/piket/export-excel', [\App\Http\Controllers\LaporanController::class, 'exportPiketExcel'])->name('laporan.piket.export.excel');
+        Route::get('laporan/piket/export-foto', [\App\Http\Controllers\LaporanController::class, 'exportPiketFoto'])->name('laporan.piket.export.foto');
         
         // Izin Piket Routes (Wakasek & Admin)
         Route::get('izin-piket', [\App\Http\Controllers\IzinPiketController::class, 'index'])->name('izin-piket.index');
@@ -102,6 +103,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('laporan/gms', [\App\Http\Controllers\LaporanController::class, 'gms'])->name('laporan.gms');
         Route::get('laporan/gms/export-pdf', [\App\Http\Controllers\LaporanController::class, 'exportGmsPdf'])->name('laporan.gms.export.pdf');
         Route::get('laporan/gms/export-excel', [\App\Http\Controllers\LaporanController::class, 'exportGmsExcel'])->name('laporan.gms.export.excel');
+        Route::get('laporan/gms/export-foto', [\App\Http\Controllers\LaporanController::class, 'exportGmsFoto'])->name('laporan.gms.export.foto');
         
     });
 

@@ -12,7 +12,7 @@
         "data": {
           "label": "Tipe Guru",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -27,8 +27,8 @@
         "parentId": "d23f1074-6ef2-4e87-ba3e-57e23632db2f",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -36,7 +36,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -49,14 +49,14 @@
         "parentId": "d23f1074-6ef2-4e87-ba3e-57e23632db2f",
         "type": "Attribute",
         "position": {
-          "x": 165.0,
-          "y": 0.0
+          "x": 165,
+          "y": 0
         },
         "data": {
           "label": "nama_tipe",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -69,14 +69,14 @@
         "parentId": "d23f1074-6ef2-4e87-ba3e-57e23632db2f",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "akses_piket_kelas",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -89,14 +89,14 @@
         "parentId": "d23f1074-6ef2-4e87-ba3e-57e23632db2f",
         "type": "Attribute",
         "position": {
-          "x": -165.0,
-          "y": 0.0
+          "x": -165,
+          "y": 0
         },
         "data": {
           "label": "akses_gms",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -114,7 +114,7 @@
         "data": {
           "label": "Jadwal GMS",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -129,8 +129,8 @@
         "parentId": "a45415b4-b8a0-4525-926c-c86e7d565262",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": -3.9585237871273193,
+          "y": -80.90017490926067
         },
         "data": {
           "label": "id",
@@ -138,73 +138,77 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "61c5e18f-7dfe-4d1b-9761-3c94c6300186",
         "parentId": "a45415b4-b8a0-4525-926c-c86e7d565262",
         "type": "Attribute",
         "position": {
-          "x": 165.0,
-          "y": 0.0
+          "x": 89.12829408006075,
+          "y": -52.78031716169687
         },
         "data": {
           "label": "hari",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "8557ae8b-35fa-43a8-a6eb-0f080041e7d7",
         "parentId": "a45415b4-b8a0-4525-926c-c86e7d565262",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 80.48998297506205,
+          "y": -117.02601226617776
         },
         "data": {
           "label": "waktu_mulai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "143c87c1-de7b-4b2a-bff0-02801a0b9446",
         "parentId": "a45415b4-b8a0-4525-926c-c86e7d565262",
         "type": "Attribute",
         "position": {
-          "x": -165.0,
-          "y": 0.0
+          "x": -98.36484958335757,
+          "y": -62.67662662951511
         },
         "data": {
           "label": "waktu_selesai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
@@ -216,7 +220,7 @@
         "data": {
           "label": "Absensi GMS",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -231,8 +235,8 @@
         "parentId": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -165.0
+          "x": -2.2973967258985795,
+          "y": -97.22679658599077
         },
         "data": {
           "label": "id",
@@ -240,133 +244,140 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "f50070df-2209-44df-9869-ad52d88ed19c",
         "parentId": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
         "type": "Attribute",
         "position": {
-          "x": 156.37,
-          "y": -102.88
+          "x": 90.89419331188924,
+          "y": -67.27035074857139
         },
         "data": {
           "label": "tanggal",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "205ac662-c772-4e4c-b881-9a74017f1ae4",
         "parentId": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
         "type": "Attribute",
         "position": {
-          "x": 194.99,
-          "y": 36.72
+          "x": 19.239150468755952,
+          "y": -224.0345283894933
         },
         "data": {
           "label": "waktu_absen",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "49d5a483-f079-498e-9098-b9bff3c0f7bc",
         "parentId": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
         "type": "Attribute",
         "position": {
-          "x": 86.78,
-          "y": 148.66
+          "x": 120.09225252553006,
+          "y": -120.13541693013832
         },
         "data": {
           "label": "status",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "08fb43da-6f2e-421b-b261-03561f6799ae",
         "parentId": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
         "type": "Attribute",
         "position": {
-          "x": -86.78,
-          "y": 148.66
+          "x": 15.454154302488632,
+          "y": -159.1911612704149
         },
         "data": {
           "label": "is_terlambat",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "b4299426-4064-4c5c-8b22-e6431ead914b",
         "parentId": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
         "type": "Attribute",
         "position": {
-          "x": -194.99,
-          "y": 36.72
+          "x": -88.16105224571425,
+          "y": -136.73345280534568
         },
         "data": {
           "label": "foto_bukti",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "54b60bcf-02f6-4506-941c-ae2e92f7d120",
         "parentId": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
         "type": "Attribute",
         "position": {
-          "x": -156.37,
-          "y": -102.88
+          "x": -101.23247857843307,
+          "y": -77.60863601511517
         },
         "data": {
           "label": "keterangan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "fe713d7e-ca91-4603-82a8-c2f7ea4e2aef",
@@ -378,7 +389,7 @@
         "data": {
           "label": "Tindak Lanjut Evaluasi",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -393,8 +404,8 @@
         "parentId": "fe713d7e-ca91-4603-82a8-c2f7ea4e2aef",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 5.743491814746449,
+          "y": -62.63200313419355
         },
         "data": {
           "label": "id",
@@ -402,53 +413,56 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "22270f5a-4899-45b5-88af-9d85bf22d642",
         "parentId": "fe713d7e-ca91-4603-82a8-c2f7ea4e2aef",
         "type": "Attribute",
         "position": {
-          "x": 142.89,
-          "y": 67.5
+          "x": 115.32123928921601,
+          "y": 6.618986763686621
         },
         "data": {
           "label": "tipe_peringatan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "8b0e48b8-73c6-4b49-bab1-3579026377be",
         "parentId": "fe713d7e-ca91-4603-82a8-c2f7ea4e2aef",
         "type": "Attribute",
         "position": {
-          "x": -142.89,
-          "y": 67.5
+          "x": -127.95692128165865,
+          "y": 5.4702884007372745
         },
         "data": {
           "label": "file_dokumen",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "6fbf2a39-69fe-4cbb-8def-c1cbb7ae4225",
@@ -460,7 +474,7 @@
         "data": {
           "label": "Absensi Upacara",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -475,8 +489,8 @@
         "parentId": "6fbf2a39-69fe-4cbb-8def-c1cbb7ae4225",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 4.547149754619568,
+          "y": -69.06632855801132
         },
         "data": {
           "label": "id",
@@ -484,105 +498,110 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "06c2c777-a4a8-48f9-bc74-25459dcccdbc",
         "parentId": "6fbf2a39-69fe-4cbb-8def-c1cbb7ae4225",
         "type": "Attribute",
         "position": {
-          "x": 156.92,
-          "y": -41.72
+          "x": 113.722077331111,
+          "y": -41.72000000000003
         },
         "data": {
           "label": "tanggal",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "e799128e-ea6f-448d-9e7b-1723db286912",
         "parentId": "6fbf2a39-69fe-4cbb-8def-c1cbb7ae4225",
         "type": "Attribute",
         "position": {
-          "x": 96.98,
-          "y": 109.22
+          "x": 109.10573267898644,
+          "y": 44.04418685044794
         },
         "data": {
           "label": "is_hadir",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "9a10caa3-2b3a-4b48-a636-bcfcaabd6d39",
         "parentId": "6fbf2a39-69fe-4cbb-8def-c1cbb7ae4225",
         "type": "Attribute",
         "position": {
-          "x": -96.98,
-          "y": 109.22
+          "x": -2.2477134454184124,
+          "y": 65.26421903867418
         },
         "data": {
           "label": "status",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "401f8918-4f0d-471e-8225-07b2380d3dd6",
         "parentId": "6fbf2a39-69fe-4cbb-8def-c1cbb7ae4225",
         "type": "Attribute",
         "position": {
-          "x": -156.92,
-          "y": -41.72
+          "x": -109.93278586892802,
+          "y": -44.75143316974663
         },
         "data": {
           "label": "keterangan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "fca2bffb-00bb-4d6a-b952-cd8edc16b040",
         "type": "Entity",
         "position": {
-          "x": 3900,
-          "y": -350
+          "x": 3517.9951764239804,
+          "y": -350.22318504381
         },
         "data": {
           "label": "Pegawai Administrasi",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -597,8 +616,8 @@
         "parentId": "fca2bffb-00bb-4d6a-b952-cd8edc16b040",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": -1.3195079290421745,
+          "y": -68.36484958335768
         },
         "data": {
           "label": "id",
@@ -606,33 +625,35 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "3ef2f7d9-6813-4b51-93ff-f1904b3644db",
         "parentId": "fca2bffb-00bb-4d6a-b952-cd8edc16b040",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": -4.618277751648293,
+          "y": 70.34411147692128
         },
         "data": {
           "label": "nama",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "31d3ed81-13fc-4a15-8c12-ffd56bbe2eb1",
@@ -644,7 +665,7 @@
         "data": {
           "label": "User",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -659,8 +680,8 @@
         "parentId": "31d3ed81-13fc-4a15-8c12-ffd56bbe2eb1",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -165.0
+          "x": 0,
+          "y": -165
         },
         "data": {
           "label": "id",
@@ -668,7 +689,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -688,7 +709,7 @@
           "label": "name",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -708,7 +729,7 @@
           "label": "email",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -728,7 +749,7 @@
           "label": "password",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -748,7 +769,7 @@
           "label": "role",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -768,7 +789,7 @@
           "label": "is_observer",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -788,7 +809,7 @@
           "label": "status_pegawai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -806,7 +827,7 @@
         "data": {
           "label": "Guru Drive",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -821,8 +842,8 @@
         "parentId": "a3ec540c-b71e-4f9a-ad19-0fd924fb12ac",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -830,7 +851,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -843,14 +864,14 @@
         "parentId": "a3ec540c-b71e-4f9a-ad19-0fd924fb12ac",
         "type": "Attribute",
         "position": {
-          "x": 165.0,
-          "y": 0.0
+          "x": 165,
+          "y": 0
         },
         "data": {
           "label": "google_drive_url",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -863,14 +884,14 @@
         "parentId": "a3ec540c-b71e-4f9a-ad19-0fd924fb12ac",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "share_to_guru",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -883,14 +904,14 @@
         "parentId": "a3ec540c-b71e-4f9a-ad19-0fd924fb12ac",
         "type": "Attribute",
         "position": {
-          "x": -165.0,
-          "y": 0.0
+          "x": -165,
+          "y": 0
         },
         "data": {
           "label": "share_to_observer",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -908,7 +929,7 @@
         "data": {
           "label": "Activity Log",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -923,8 +944,8 @@
         "parentId": "7ab6d74f-2058-4e6e-ae98-7154f3dd3a40",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -932,7 +953,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -952,7 +973,7 @@
           "label": "action",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -972,7 +993,7 @@
           "label": "description",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -992,7 +1013,7 @@
           "label": "properties",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1012,7 +1033,7 @@
           "label": "ip_address",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1030,7 +1051,7 @@
         "data": {
           "label": "Kinerja",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -1045,8 +1066,8 @@
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -270.0
+          "x": 94.00000081343615,
+          "y": -169.99999913464296
         },
         "data": {
           "label": "id",
@@ -1054,273 +1075,287 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "81331c4d-3e7c-4ca7-b769-4ef2feff9946",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 134.5,
-          "y": -243.26
+          "x": 189.5000004759463,
+          "y": -137.2599990827215
         },
         "data": {
           "label": "tempat",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "999cbbdb-7795-4768-892f-1badebf020e1",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 242.37,
-          "y": -168.34
+          "x": 244.37000001730712,
+          "y": -88.33999930771438
         },
         "data": {
           "label": "periode",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "935229d5-8e3a-4b8e-b2ee-0d804b9f7e1d",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 302.23,
-          "y": -60.08
+          "x": 274.2299997576997,
+          "y": -29.079999731739463
         },
         "data": {
           "label": "tanggal",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "f0187493-6c17-4696-9a2a-7a6a1e637fc2",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 302.23,
-          "y": 60.08
+          "x": 277.2299997836608,
+          "y": 24.079999688471503
         },
         "data": {
           "label": "waktu",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "a57a3f75-03b0-4b52-9e70-573d6a4dd3ea",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 242.37,
-          "y": 168.34
+          "x": 222.36999982692896,
+          "y": 83.33999926444653
         },
         "data": {
           "label": "rekomendasi",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "ed9df852-6946-481c-acc8-dd987a6506d4",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 134.5,
-          "y": 243.26
+          "x": 140.5000000519217,
+          "y": 134.25999905676088
         },
         "data": {
           "label": "video_link",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "c1f6a833-a99b-47c7-82ac-05731f65c303",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 270.0
+          "x": 37.00000032018215,
+          "y": 159.99999904810704
         },
         "data": {
           "label": "tahap",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "bb123079-82e8-403a-875a-c128e171b27f",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -134.5,
-          "y": 243.26
+          "x": -68.49999942886416,
+          "y": 159.2599992731001
         },
         "data": {
           "label": "status_tahap1",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "1513c063-ef61-41c8-8032-b67c722bcfcc",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -242.37,
-          "y": 168.34
+          "x": -166.36999934232836,
+          "y": 141.33999976635357
         },
         "data": {
           "label": "approved_at",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "cd02bb85-130e-4ef8-ae1f-7cf26aa66fb4",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -302.23,
-          "y": 60.08
+          "x": -247.22999952405416,
+          "y": 101.08000035479643
         },
         "data": {
           "label": "tempat_tahap2",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "a9eb09fe-11a9-4ed1-ac9b-81fbfcacb94a",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -302.23,
-          "y": -60.08
+          "x": -274.2299997576997,
+          "y": 39.920000865357
         },
         "data": {
           "label": "tanggal_tahap2",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "a953c228-fbfb-48fc-afba-8eaff7d3f543",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -242.37,
-          "y": -168.34
+          "x": -117.36999891830328,
+          "y": -160.33999993077146
         },
         "data": {
           "label": "waktu_tahap2",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "5c2a9ee3-cf28-4fd8-a5a2-3ed2de329faa",
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -134.5,
-          "y": -243.26
+          "x": -11.49999893561062,
+          "y": -174.25999940290365
         },
         "data": {
           "label": "refleksi_rgtk",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "49a0b3bc-d73d-40e8-929e-96cfd24e4b25",
@@ -1334,7 +1369,7 @@
           "label": "refleksi_lain",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1354,7 +1389,7 @@
           "label": "tujuan_tindak_lanjut",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1367,14 +1402,14 @@
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 295.0,
+          "x": 295,
           "y": -433.01
         },
         "data": {
           "label": "upaya_tindak_lanjut",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1394,7 +1429,7 @@
           "label": "kapan_tindak_lanjut",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1414,7 +1449,7 @@
           "label": "kebutuhan_dukungan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1434,7 +1469,7 @@
           "label": "pengembangan_kompetensi",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1454,7 +1489,7 @@
           "label": "tugas_tambahan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1467,14 +1502,14 @@
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 590.0,
-          "y": 0.0
+          "x": 590,
+          "y": 0
         },
         "data": {
           "label": "catatan_kepsek_tahap2",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1494,7 +1529,7 @@
           "label": "kesadaran_refleksi",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1514,7 +1549,7 @@
           "label": "status_tahap2",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1534,7 +1569,7 @@
           "label": "tempat_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1554,7 +1589,7 @@
           "label": "tanggal_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1567,14 +1602,14 @@
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": 295.0,
+          "x": 295,
           "y": 433.01
         },
         "data": {
           "label": "waktu_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1594,7 +1629,7 @@
           "label": "tantangan_perubahan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1614,7 +1649,7 @@
           "label": "kesadaran_refleksi_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1634,7 +1669,7 @@
           "label": "catatan_refleksi_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1654,7 +1689,7 @@
           "label": "inspirasi_didapat",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1667,14 +1702,14 @@
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -295.0,
+          "x": -295,
           "y": 433.01
         },
         "data": {
           "label": "perubahan_praktik_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1694,7 +1729,7 @@
           "label": "upaya_kompetensi_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1714,7 +1749,7 @@
           "label": "perubahan_praktik_kinerja_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1734,7 +1769,7 @@
           "label": "catatan_upaya_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1754,7 +1789,7 @@
           "label": "rencana_mengatasi_tantangan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1767,14 +1802,14 @@
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -590.0,
-          "y": 0.0
+          "x": -590,
+          "y": 0
         },
         "data": {
           "label": "peningkatan_kinerja_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1794,7 +1829,7 @@
           "label": "catatan_peningkatan_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1807,20 +1842,21 @@
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -538.99,
-          "y": -203.37
+          "x": -522.9082229187093,
+          "y": -217.1543803553917
         },
         "data": {
           "label": "catatan_observer_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "93686828-08e8-4922-9437-c415bea22534",
@@ -1834,7 +1870,7 @@
           "label": "status_tahap3",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1854,7 +1890,7 @@
           "label": "revisi_tahap",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1867,14 +1903,14 @@
         "parentId": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
         "type": "Attribute",
         "position": {
-          "x": -295.0,
+          "x": -295,
           "y": -433.01
         },
         "data": {
           "label": "revisi_target",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1894,7 +1930,7 @@
           "label": "catatan_revisi",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1914,7 +1950,7 @@
           "label": "rejected_at",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1926,13 +1962,13 @@
         "id": "a0ce76a5-7afa-4041-8651-95e67d3b347a",
         "type": "Entity",
         "position": {
-          "x": 4200,
-          "y": 750
+          "x": 3763.494622079262,
+          "y": 754.5947934517973
         },
         "data": {
           "label": "Kinerja Fokus",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -1947,8 +1983,8 @@
         "parentId": "a0ce76a5-7afa-4041-8651-95e67d3b347a",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -165.0
+          "x": 0,
+          "y": -165
         },
         "data": {
           "label": "id",
@@ -1956,7 +1992,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1976,7 +2012,7 @@
           "label": "nama_fokus",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -1996,7 +2032,7 @@
           "label": "perilaku_dianjurkan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2016,7 +2052,7 @@
           "label": "perilaku_dihindari",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2036,7 +2072,7 @@
           "label": "penilaians",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2056,7 +2092,7 @@
           "label": "penilaian",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2076,7 +2112,7 @@
           "label": "catatan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2094,7 +2130,7 @@
         "data": {
           "label": "Izin Piket",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2109,8 +2145,8 @@
         "parentId": "71e42a4c-8e51-4b34-a12b-64de407f0bd3",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2118,7 +2154,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2131,14 +2167,14 @@
         "parentId": "71e42a4c-8e51-4b34-a12b-64de407f0bd3",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "status",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2156,7 +2192,7 @@
         "data": {
           "label": "Jadwal Piket",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2171,8 +2207,8 @@
         "parentId": "c48b23a8-543e-45c9-9a00-c036787a1c54",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2180,7 +2216,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2193,14 +2229,14 @@
         "parentId": "c48b23a8-543e-45c9-9a00-c036787a1c54",
         "type": "Attribute",
         "position": {
-          "x": 165.0,
-          "y": 0.0
+          "x": 165,
+          "y": 0
         },
         "data": {
           "label": "tanggal_piket",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2213,14 +2249,14 @@
         "parentId": "c48b23a8-543e-45c9-9a00-c036787a1c54",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "status",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2233,14 +2269,14 @@
         "parentId": "c48b23a8-543e-45c9-9a00-c036787a1c54",
         "type": "Attribute",
         "position": {
-          "x": -165.0,
-          "y": 0.0
+          "x": -165,
+          "y": 0
         },
         "data": {
           "label": "keterangan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2258,7 +2294,7 @@
         "data": {
           "label": "Rekap Kehadiran",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2273,8 +2309,8 @@
         "parentId": "9d235133-1a26-4ccd-bbc8-11c409ca4688",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2282,7 +2318,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2302,7 +2338,7 @@
           "label": "status_kehadiran",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2322,7 +2358,7 @@
           "label": "foto_dokumentasi",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2342,7 +2378,7 @@
           "label": "keterangan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2362,7 +2398,7 @@
           "label": "is_terlambat",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2380,7 +2416,7 @@
         "data": {
           "label": "Titik",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2395,8 +2431,8 @@
         "parentId": "2ca75258-5c8d-422f-bc7a-841bf91fdc16",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2404,7 +2440,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2417,14 +2453,14 @@
         "parentId": "2ca75258-5c8d-422f-bc7a-841bf91fdc16",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "nama_titik",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2442,7 +2478,7 @@
         "data": {
           "label": "Jadwal Mapel",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2457,8 +2493,8 @@
         "parentId": "c5ebef42-dc91-48b8-a31c-6b9560dbbbd9",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2466,7 +2502,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2479,14 +2515,14 @@
         "parentId": "c5ebef42-dc91-48b8-a31c-6b9560dbbbd9",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "hari",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2504,7 +2540,7 @@
         "data": {
           "label": "Jam Pelajaran",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2519,8 +2555,8 @@
         "parentId": "0c623abc-eb14-4369-b5ae-c87b8a7467df",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2528,7 +2564,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2541,14 +2577,14 @@
         "parentId": "0c623abc-eb14-4369-b5ae-c87b8a7467df",
         "type": "Attribute",
         "position": {
-          "x": 165.0,
-          "y": 0.0
+          "x": 165,
+          "y": 0
         },
         "data": {
           "label": "urutan_jam",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2561,14 +2597,14 @@
         "parentId": "0c623abc-eb14-4369-b5ae-c87b8a7467df",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "waktu_mulai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2581,14 +2617,14 @@
         "parentId": "0c623abc-eb14-4369-b5ae-c87b8a7467df",
         "type": "Attribute",
         "position": {
-          "x": -165.0,
-          "y": 0.0
+          "x": -165,
+          "y": 0
         },
         "data": {
           "label": "waktu_selesai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2606,7 +2642,7 @@
         "data": {
           "label": "Mata Pelajaran",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2621,8 +2657,8 @@
         "parentId": "2aa8a8fc-cccc-4cc6-97fd-d332b3de96e4",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2630,7 +2666,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2643,14 +2679,14 @@
         "parentId": "2aa8a8fc-cccc-4cc6-97fd-d332b3de96e4",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "nama_mapel",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2668,7 +2704,7 @@
         "data": {
           "label": "Kelas",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2683,8 +2719,8 @@
         "parentId": "3ded3970-ce66-4549-922b-2ae4ec7cb244",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2692,7 +2728,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2705,14 +2741,14 @@
         "parentId": "3ded3970-ce66-4549-922b-2ae4ec7cb244",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "nama_kelas",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2730,7 +2766,7 @@
         "data": {
           "label": "Jurusan",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2745,8 +2781,8 @@
         "parentId": "e2ae316f-598d-4666-b282-71322fa48321",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 146,
+          "y": 11
         },
         "data": {
           "label": "id",
@@ -2754,27 +2790,28 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
           "height": 50
         },
-        "selected": false
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "914a90aa-c623-4f8a-b4da-c65eee1d622b",
         "parentId": "e2ae316f-598d-4666-b282-71322fa48321",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "nama_jurusan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2792,7 +2829,7 @@
         "data": {
           "label": "Tingkat Kelas",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2807,8 +2844,8 @@
         "parentId": "fac2d735-15a3-4831-a674-38680bba0fd5",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -2816,7 +2853,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2829,14 +2866,14 @@
         "parentId": "fac2d735-15a3-4831-a674-38680bba0fd5",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "nama_tingkat",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2854,7 +2891,7 @@
         "data": {
           "label": "Pengaturan GMS",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -2869,8 +2906,8 @@
         "parentId": "0069f1e1-b58a-4799-be48-717b7dcc6adb",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -165.0
+          "x": 0,
+          "y": -165
         },
         "data": {
           "label": "id",
@@ -2878,7 +2915,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2898,7 +2935,7 @@
           "label": "waktu_mulai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2918,7 +2955,7 @@
           "label": "waktu_selesai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2938,7 +2975,7 @@
           "label": "jam_normal_mulai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2958,7 +2995,7 @@
           "label": "jam_normal_selesai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2978,7 +3015,7 @@
           "label": "jam_terlambat_mulai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -2998,7 +3035,7 @@
           "label": "jam_terlambat_selesai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3016,7 +3053,7 @@
         "data": {
           "label": "Pengaturan Piket",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -3031,8 +3068,8 @@
         "parentId": "83549488-9a16-472b-988a-2fdc93ca7ed3",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -3040,7 +3077,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3053,14 +3090,14 @@
         "parentId": "83549488-9a16-472b-988a-2fdc93ca7ed3",
         "type": "Attribute",
         "position": {
-          "x": 165.0,
-          "y": 0.0
+          "x": 165,
+          "y": 0
         },
         "data": {
           "label": "waktu_mulai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3073,14 +3110,14 @@
         "parentId": "83549488-9a16-472b-988a-2fdc93ca7ed3",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "waktu_selesai",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3093,14 +3130,14 @@
         "parentId": "83549488-9a16-472b-988a-2fdc93ca7ed3",
         "type": "Attribute",
         "position": {
-          "x": -165.0,
-          "y": 0.0
+          "x": -165,
+          "y": 0
         },
         "data": {
           "label": "keterangan",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3118,7 +3155,7 @@
         "data": {
           "label": "Settingan",
           "type": "Regular",
-          "isConnectable": true,
+          "isConnectable": false,
           "isSelected": false
         },
         "measured": {
@@ -3133,8 +3170,8 @@
         "parentId": "62f08fa7-e948-4892-90c1-82e7fe773b2c",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": -135.0
+          "x": 0,
+          "y": -135
         },
         "data": {
           "label": "id",
@@ -3142,7 +3179,7 @@
             "Unique": true
           },
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3162,7 +3199,7 @@
           "label": "nama_aplikasi",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3182,7 +3219,7 @@
           "label": "nama_instansi",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3195,14 +3232,14 @@
         "parentId": "62f08fa7-e948-4892-90c1-82e7fe773b2c",
         "type": "Attribute",
         "position": {
-          "x": 0.0,
-          "y": 135.0
+          "x": 0,
+          "y": 135
         },
         "data": {
           "label": "logo_aplikasi",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3222,7 +3259,7 @@
           "label": "last_backup_date",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3242,7 +3279,7 @@
           "label": "last_mass_delete_date",
           "types": [],
           "isSelected": false,
-          "isConnectable": true
+          "isConnectable": false
         },
         "measured": {
           "width": 100,
@@ -3254,8 +3291,8 @@
         "id": "a09e9349-f5b7-4caf-840a-66113fb0231a",
         "type": "Relationship",
         "position": {
-          "x": 475.0,
-          "y": 300.0
+          "x": 475,
+          "y": 300
         },
         "data": {
           "label": "memiliki",
@@ -3267,19 +3304,21 @@
             "id": "31d3ed81-13fc-4a15-8c12-ffd56bbe2eb1",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "b8899950-3302-4dcc-8ccd-9ea8339115f8",
         "type": "Relationship",
         "position": {
-          "x": 950.0,
-          "y": 370.0
+          "x": 950,
+          "y": 370
         },
         "data": {
           "label": "mengobservasi",
@@ -3291,19 +3330,21 @@
             "id": "31d3ed81-13fc-4a15-8c12-ffd56bbe2eb1",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "2e1eae5e-1cbf-41ab-9ef4-75d33b13204d",
         "type": "Relationship",
         "position": {
-          "x": 850.0,
-          "y": 125.0
+          "x": 850,
+          "y": 125
         },
         "data": {
           "label": "memiliki_jadwal",
@@ -3315,19 +3356,21 @@
             "id": "a45415b4-b8a0-4525-926c-c86e7d565262",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "d3053af6-562c-4d9c-9026-df144bc2783b",
         "type": "Relationship",
         "position": {
-          "x": 1160.0,
-          "y": 75.0
+          "x": 1160,
+          "y": 75
         },
         "data": {
           "label": "melakukan",
@@ -3339,19 +3382,21 @@
             "id": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "e3fe0a3f-223e-4d1e-8850-0cc3ccf6af35",
         "type": "Relationship",
         "position": {
-          "x": 1340.0,
-          "y": 175.0
+          "x": 1340,
+          "y": 175
         },
         "data": {
           "label": "mengkonfirmasi",
@@ -3363,19 +3408,21 @@
             "id": "625875cf-ea72-4b2a-b9ca-1495b3d9de6b",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "ad77c486-3a0e-4c91-a58d-5cb14a52cd14",
         "type": "Relationship",
         "position": {
-          "x": 1650.0,
-          "y": 125.0
+          "x": 1650,
+          "y": 125
         },
         "data": {
           "label": "mendapat",
@@ -3387,19 +3434,21 @@
             "id": "fe713d7e-ca91-4603-82a8-c2f7ea4e2aef",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "82bd8979-c706-4275-bfaf-6ead72ebe994",
         "type": "Relationship",
         "position": {
-          "x": 2050.0,
-          "y": 65.0
+          "x": 2050,
+          "y": 65
         },
         "data": {
           "label": "mengikuti",
@@ -3411,19 +3460,21 @@
             "id": "6fbf2a39-69fe-4cbb-8def-c1cbb7ae4225",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "eda5294b-1b86-417a-8769-7d7c7b92f41f",
         "type": "Relationship",
         "position": {
-          "x": 3525.0,
-          "y": -350.0
+          "x": 3378.7333495597263,
+          "y": -350.75785829243665
         },
         "data": {
           "label": "mengikuti_upacara",
@@ -3435,19 +3486,22 @@
             "id": "6fbf2a39-69fe-4cbb-8def-c1cbb7ae4225",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false,
+        "dragging": false
       },
       {
         "id": "785d456a-dfb6-4db2-97f4-cbd7900c31fa",
         "type": "Relationship",
         "position": {
-          "x": 475.0,
-          "y": 625.0
+          "x": 475,
+          "y": 625
         },
         "data": {
           "label": "memiliki_drive",
@@ -3459,19 +3513,21 @@
             "id": "a3ec540c-b71e-4f9a-ad19-0fd924fb12ac",
             "cardinality": "One"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "32b12cdb-7e95-443e-b05b-73d9a33033a8",
         "type": "Relationship",
         "position": {
-          "x": 475.0,
-          "y": 925.0
+          "x": 475,
+          "y": 925
         },
         "data": {
           "label": "melakukan_aktivitas",
@@ -3483,19 +3539,21 @@
             "id": "7ab6d74f-2058-4e6e-ae98-7154f3dd3a40",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "d72bf4ee-7c69-468e-8592-ba63ecfdb7dc",
         "type": "Relationship",
         "position": {
-          "x": 1800.0,
-          "y": 495.0
+          "x": 1800,
+          "y": 495
         },
         "data": {
           "label": "dinilai_dalam",
@@ -3507,19 +3565,21 @@
             "id": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "17ddd29e-44cc-4e65-8b24-f307727a1615",
         "type": "Relationship",
         "position": {
-          "x": 1800.0,
-          "y": 615.0
+          "x": 1800,
+          "y": 615
         },
         "data": {
           "label": "mengobservasi_kinerja",
@@ -3531,19 +3591,21 @@
             "id": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "16722434-723f-47db-a1d1-385d771bce31",
         "type": "Relationship",
         "position": {
-          "x": 1800.0,
-          "y": 735.0
+          "x": 1800,
+          "y": 735
         },
         "data": {
           "label": "menyetujui",
@@ -3555,19 +3617,21 @@
             "id": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "fb474e56-1a0a-4c06-82a0-f312fc6a3a95",
         "type": "Relationship",
         "position": {
-          "x": 1800.0,
-          "y": 855.0
+          "x": 1800,
+          "y": 855
         },
         "data": {
           "label": "menolak",
@@ -3579,19 +3643,21 @@
             "id": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "4fbcc431-dfc0-444b-afee-1c5023dc853c",
         "type": "Relationship",
         "position": {
-          "x": 3425.0,
-          "y": 750.0
+          "x": 3425,
+          "y": 750
         },
         "data": {
           "label": "memiliki_fokus",
@@ -3603,19 +3669,21 @@
             "id": "a0ce76a5-7afa-4041-8651-95e67d3b347a",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "162e30de-5b0c-4faf-acd0-92985333be52",
         "type": "Relationship",
         "position": {
-          "x": 1250.0,
-          "y": 1075.0
+          "x": 1250,
+          "y": 1075
         },
         "data": {
           "label": "bertugas_piket",
@@ -3627,19 +3695,21 @@
             "id": "c48b23a8-543e-45c9-9a00-c036787a1c54",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "602add6f-8a23-4ce4-8873-cce1977dd2dd",
         "type": "Relationship",
         "position": {
-          "x": 1550.0,
-          "y": 1900.0
+          "x": 1550,
+          "y": 1900
         },
         "data": {
           "label": "lokasi",
@@ -3651,19 +3721,21 @@
             "id": "c48b23a8-543e-45c9-9a00-c036787a1c54",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "1eb347b8-0dbe-4b1b-915d-90f5ca06e28c",
         "type": "Relationship",
         "position": {
-          "x": 1650.0,
-          "y": 2700.0
+          "x": 1650,
+          "y": 2700
         },
         "data": {
           "label": "mencakup",
@@ -3675,19 +3747,21 @@
             "id": "e2ae316f-598d-4666-b282-71322fa48321",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "6f258e8d-0213-40cb-a847-753de2da8f94",
         "type": "Relationship",
         "position": {
-          "x": 1150.0,
-          "y": 1550.0
+          "x": 1150,
+          "y": 1550
         },
         "data": {
           "label": "mengajukan",
@@ -3699,19 +3773,21 @@
             "id": "71e42a4c-8e51-4b34-a12b-64de407f0bd3",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "942e09e3-47c5-48c8-929e-688cf4697237",
         "type": "Relationship",
         "position": {
-          "x": 850.0,
-          "y": 1075.0
+          "x": 850,
+          "y": 1075
         },
         "data": {
           "label": "memiliki_izin",
@@ -3723,19 +3799,21 @@
             "id": "71e42a4c-8e51-4b34-a12b-64de407f0bd3",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "315edb7a-eee5-4bb5-af9c-a48f1a2344e0",
         "type": "Relationship",
         "position": {
-          "x": 1575.0,
-          "y": 2050.0
+          "x": 1575,
+          "y": 2050
         },
         "data": {
           "label": "jam_izin",
@@ -3747,19 +3825,21 @@
             "id": "71e42a4c-8e51-4b34-a12b-64de407f0bd3",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "059cf42e-b130-4843-a1a2-2c717316b26c",
         "type": "Relationship",
         "position": {
-          "x": 1975.0,
-          "y": 2050.0
+          "x": 1975,
+          "y": 2050
         },
         "data": {
           "label": "bertugas_pada",
@@ -3771,19 +3851,21 @@
             "id": "0c623abc-eb14-4369-b5ae-c87b8a7467df",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "bb94a8da-3ca9-4b4e-8e0d-69de561cfe1a",
         "type": "Relationship",
         "position": {
-          "x": 420.0,
-          "y": 1550.0
+          "x": 420,
+          "y": 1550
         },
         "data": {
           "label": "mengajar",
@@ -3795,19 +3877,21 @@
             "id": "c5ebef42-dc91-48b8-a31c-6b9560dbbbd9",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "9c7464be-8fed-4158-b2b4-e9bdc3349a70",
         "type": "Relationship",
         "position": {
-          "x": 550.0,
-          "y": 2500.0
+          "x": 550,
+          "y": 2500
         },
         "data": {
           "label": "terjadwal_di",
@@ -3819,19 +3903,21 @@
             "id": "c5ebef42-dc91-48b8-a31c-6b9560dbbbd9",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "c3e4a60f-48b6-4cd9-b5c9-2d9abaef39ee",
         "type": "Relationship",
         "position": {
-          "x": 950.0,
-          "y": 2825.0
+          "x": 950,
+          "y": 2825
         },
         "data": {
           "label": "memiliki_jadwal",
@@ -3843,19 +3929,21 @@
             "id": "c5ebef42-dc91-48b8-a31c-6b9560dbbbd9",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "24942c90-66c6-4f11-9cc0-98dfe1084ebf",
         "type": "Relationship",
         "position": {
-          "x": 550.0,
-          "y": 3150.0
+          "x": 550,
+          "y": 3150
         },
         "data": {
           "label": "memiliki",
@@ -3867,19 +3955,21 @@
             "id": "3ded3970-ce66-4549-922b-2ae4ec7cb244",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "1e9a4617-7dd2-44e4-a2b7-b7c1a17a78fb",
         "type": "Relationship",
         "position": {
-          "x": 1350.0,
-          "y": 3150.0
+          "x": 1350,
+          "y": 3150
         },
         "data": {
           "label": "memiliki",
@@ -3891,19 +3981,21 @@
             "id": "3ded3970-ce66-4549-922b-2ae4ec7cb244",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "76f0d712-c6bb-4858-b8e9-960ce5190615",
         "type": "Relationship",
         "position": {
-          "x": 1675.0,
-          "y": 2525.0
+          "x": 1675,
+          "y": 2525
         },
         "data": {
           "label": "berlangsung_pada",
@@ -3915,19 +4007,21 @@
             "id": "0c623abc-eb14-4369-b5ae-c87b8a7467df",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "67db7e2f-f69f-4f44-a12a-ab0c45e899db",
         "type": "Relationship",
         "position": {
-          "x": 1675.0,
-          "y": 2175.0
+          "x": 1675,
+          "y": 2175
         },
         "data": {
           "label": "direkap_dalam",
@@ -3939,19 +4033,21 @@
             "id": "9d235133-1a26-4ccd-bbc8-11c409ca4688",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "4b5220fc-d705-4e76-a65f-344983fc2cfe",
         "type": "Relationship",
         "position": {
-          "x": 1975.0,
-          "y": 1700.0
+          "x": 1975,
+          "y": 1700
         },
         "data": {
           "label": "mencatat",
@@ -3963,19 +4059,21 @@
             "id": "9d235133-1a26-4ccd-bbc8-11c409ca4688",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       },
       {
         "id": "d05a230d-a9f0-4934-9d7c-1d66d957190b",
         "type": "Relationship",
         "position": {
-          "x": 2400.0,
-          "y": 2200.0
+          "x": 2400,
+          "y": 2200
         },
         "data": {
           "label": "waktu_rekap",
@@ -3987,12 +4085,14 @@
             "id": "9d235133-1a26-4ccd-bbc8-11c409ca4688",
             "cardinality": "Many"
           },
-          "isSelected": false
+          "isSelected": false,
+          "isConnectable": true
         },
         "measured": {
           "width": 100,
           "height": 50
-        }
+        },
+        "selected": false
       }
     ],
     "edges": [
@@ -4420,7 +4520,8 @@
         "id": "8e73f061-99a0-464b-8d33-46d81b60c334",
         "type": "Attribute",
         "source": "e34c5b6b-d9ef-4087-abe4-fc53abc209fc",
-        "target": "1877fbbf-03ee-454d-b60e-cec2db6073aa"
+        "target": "1877fbbf-03ee-454d-b60e-cec2db6073aa",
+        "selected": false
       },
       {
         "id": "51daf850-7889-42b4-a1bb-9ef6f6fe7120",
@@ -5180,18 +5281,18 @@
       }
     ],
     "viewport": {
-      "x": 250,
-      "y": 250,
-      "zoom": 0.35
+      "x": 193.53144079383878,
+      "y": 335.0010374135786,
+      "zoom": 0.5
     }
   },
-  "name": "simonitorguru",
+  "name": "erd_simonitorguru",
   "folder": {
     "name": "Diagrams",
     "folderType": 1,
     "depth": 0,
     "id": 145347
   },
-  "id": 755423,
-  "updatedAtTimestamp": 1796046014
+  "id": 756915,
+  "updatedAtTimestamp": 1797235951
 }
