@@ -19,7 +19,9 @@ class JadwalMapelController extends Controller
 {
     public function index()
     {
-        $jadwalMapels = JadwalMapel::with(['kelas', 'mataPelajaran', 'jamPelajarans', 'guru'])->get();
+        $jadwalMapels = JadwalMapel::with(['kelas', 'mataPelajaran', 'jamPelajarans', 'guru'])
+            ->whereHas('jamPelajarans')
+            ->get();
         return Inertia::render('jadwal-mapel/Index', [
             'jadwalMapels' => $jadwalMapels,
             'kelas' => Kelas::orderBy('nama_kelas')->get(),
@@ -47,6 +49,7 @@ class JadwalMapelController extends Controller
         $jadwalMapels = JadwalMapel::with('jamPelajarans')
             ->where('kelas_id', $request->kelas_id)
             ->where('hari', $request->hari)
+            ->whereHas('jamPelajarans')
             ->get();
             
         return response()->json($jadwalMapels);
@@ -64,36 +67,45 @@ class JadwalMapelController extends Controller
         ]);
 
         DB::transaction(function () use ($validated) {
-            $kelasId = $validated['kelas_id'];
+            $kelasId = (int) $validated['kelas_id'];
             $hari = $validated['hari'];
             $jadwalItems = $validated['jadwal'] ?? [];
 
-            // 1. Detach all jam_pelajarans from existing JadwalMapel for this class & day
+            // 1. Kunci baris kelas & hari ini untuk mencegah race condition double-submit,
+            // lalu putuskan seluruh relasi jam_pelajaran lama.
             $existingJadwals = JadwalMapel::where('kelas_id', $kelasId)
                 ->where('hari', $hari)
+                ->lockForUpdate()
                 ->get();
-                
+
             foreach ($existingJadwals as $jadwal) {
                 $jadwal->jamPelajarans()->detach();
             }
 
-            // 2. Group new incoming schedule by mapel and guru
+            // 2. Kelompokkan input jadwal berdasarkan kombinasi mapel & guru (unikkan jam_pelajaran_id)
             $grouped = [];
             foreach ($jadwalItems as $item) {
-                if (!empty($item['mata_pelajaran_id']) && !empty($item['guru_id'])) {
-                    $key = $item['mata_pelajaran_id'] . '_' . $item['guru_id'];
-                    if (!isset($grouped[$key])) {
+                if (! empty($item['mata_pelajaran_id']) && ! empty($item['guru_id'])) {
+                    $mapelId = (int) $item['mata_pelajaran_id'];
+                    $guruId = (int) $item['guru_id'];
+                    $jamId = (int) $item['jam_pelajaran_id'];
+                    $key = "{$mapelId}_{$guruId}";
+
+                    if (! isset($grouped[$key])) {
                         $grouped[$key] = [
-                            'mata_pelajaran_id' => $item['mata_pelajaran_id'],
-                            'guru_id' => $item['guru_id'],
-                            'jam_pelajaran_ids' => []
+                            'mata_pelajaran_id' => $mapelId,
+                            'guru_id' => $guruId,
+                            'jam_pelajaran_ids' => [],
                         ];
                     }
-                    $grouped[$key]['jam_pelajaran_ids'][] = $item['jam_pelajaran_id'];
+
+                    if (! in_array($jamId, $grouped[$key]['jam_pelajaran_ids'], true)) {
+                        $grouped[$key]['jam_pelajaran_ids'][] = $jamId;
+                    }
                 }
             }
 
-            // 3. Create or find JadwalMapel and attach jam_pelajarans
+            // 3. Simpan / gunakan kembali JadwalMapel dan sinkronkan jam_pelajarans
             foreach ($grouped as $group) {
                 $jadwal = JadwalMapel::firstOrCreate([
                     'kelas_id' => $kelasId,
@@ -101,9 +113,16 @@ class JadwalMapelController extends Controller
                     'mata_pelajaran_id' => $group['mata_pelajaran_id'],
                     'guru_id' => $group['guru_id'],
                 ]);
-                // Attach the new jam_pelajarans
-                $jadwal->jamPelajarans()->attach($group['jam_pelajaran_ids']);
+
+                $jadwal->jamPelajarans()->sync($group['jam_pelajaran_ids']);
             }
+
+            // 4. Hapus baris JadwalMapel kosong (tanpa jam pelajaran) yang tidak memiliki riwayat rekap kehadiran
+            JadwalMapel::where('kelas_id', $kelasId)
+                ->where('hari', $hari)
+                ->doesntHave('jamPelajarans')
+                ->doesntHave('rekapKehadirans')
+                ->delete();
         });
 
         return redirect()->route('jadwal-mapel.index')->with('success', 'Jadwal Mata Pelajaran berhasil diperbarui.');

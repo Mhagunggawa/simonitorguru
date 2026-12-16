@@ -15,7 +15,7 @@ class ObserverController extends Controller
             ->orderBy('name')
             ->get();
 
-        $observers = $teachers->where('is,_observer', true)->values();
+        $observers = $teachers->where('is_observer', true)->values();
         
         return Inertia::render('Observer/Index', [
             'teachers' => $teachers,

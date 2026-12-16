@@ -402,7 +402,22 @@ class JadwalMapelImport implements Import, WithMultipleSheets, ToCollection
                         $this->importedCount++;
                         $this->jamAttachedCount += count($g['jam_ids']);
                     }
+
+                    // Bersihkan baris jadwal kosong yang tidak memiliki riwayat rekap kehadiran
+                    if (in_array($this->mode, ['replace', 'reset'], true)) {
+                        JadwalMapel::where('kelas_id', $kelasId)
+                            ->where('hari', $hari)
+                            ->doesntHave('jamPelajarans')
+                            ->doesntHave('rekapKehadirans')
+                            ->delete();
+                    }
                 }
+            }
+
+            if ($this->mode === 'reset') {
+                JadwalMapel::doesntHave('jamPelajarans')
+                    ->doesntHave('rekapKehadirans')
+                    ->delete();
             }
         });
     }

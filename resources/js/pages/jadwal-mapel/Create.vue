@@ -89,6 +89,10 @@ watch([() => form.kelas_id, () => form.hari], async ([newKelas, newHari]) => {
 });
 
 const submit = () => {
+    if (form.processing) {
+        return;
+    }
+
     form.post('/jadwal-mapel', {
         onSuccess: () => {
             Swal.fire('Berhasil!', 'Jadwal berhasil disimpan.', 'success');
@@ -97,6 +101,12 @@ const submit = () => {
             Swal.fire('Gagal!', 'Pastikan form diisi dengan benar.', 'error');
         }
     });
+};
+
+const onMapelChange = (index: number) => {
+    if (!form.jadwal[index].mata_pelajaran_id) {
+        form.jadwal[index].guru_id = '';
+    }
 };
 
 const setIstirahat = (index: number) => {
@@ -184,6 +194,7 @@ const setIstirahat = (index: number) => {
                                 <div>
                                     <select 
                                         v-model="form.jadwal[index].mata_pelajaran_id"
+                                        @change="onMapelChange(index)"
                                         class="flex h-9 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                                     >
                                         <option value="">-- Kosong / Istirahat --</option>
